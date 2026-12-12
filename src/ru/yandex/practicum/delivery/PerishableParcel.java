@@ -5,11 +5,16 @@ public class PerishableParcel extends Parcel {
 
     public PerishableParcel(String description, int weight, String deliveryAddress,
                             int sendDay, int timeToLive) {
-        super(description, weight, deliveryAddress, sendDay, 3);
+        super(description, weight, deliveryAddress, sendDay);
         this.timeToLive = timeToLive;
     }
 
     public boolean isExpired(int currentDay) {
-        return (long) currentDay > (long) getSendDay() + timeToLive;
+        return (long) currentDay > (long) sendDay + timeToLive;
+    }
+
+    @Override
+    protected int getDeliveryRate() {
+        return 3;
     }
 }
